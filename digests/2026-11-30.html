@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HCI + visualization weekly digest: Nov 23–30, 2026</title>
+  <meta name="description" content="Weekly digest for Nov 23–30, 2026. Visualization literacy test scores don't predict whether readers take away a chart's intended message, and vendors kept moving agents onto canvases, slides, and chat-built data apps.">
+  <link rel="canonical" href="https://ericalvarado.github.io/dataviz-ai-trends/digests/2026-11-30.html">
+  <meta name="theme-color" content="#070d18">
+  <meta name="color-scheme" content="dark">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Data Visualization Tech Trends 2026">
+  <meta property="og:title" content="HCI + visualization weekly digest: Nov 23–30, 2026">
+  <meta property="og:description" content="Visualization literacy test scores don't predict whether readers take away a chart's intended message, and two benchmarks showed AI models reading and building charts fail in ways that format checks don't catch. Vendors kept moving agents onto canvases and slides and into chat-built data apps.">
+  <meta property="og:url" content="https://ericalvarado.github.io/dataviz-ai-trends/digests/2026-11-30.html">
+  <meta property="og:image" content="https://ericalvarado.github.io/dataviz-ai-trends/images/dataviz-ai-trends-2026-race.png">
+  <meta property="og:image:secure_url" content="https://ericalvarado.github.io/dataviz-ai-trends/images/dataviz-ai-trends-2026-race.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="2160">
+  <meta property="og:image:height" content="5277">
+  <meta property="og:image:alt" content="Infographic, Data Visualization Tech Trends 2026: What AI Is Changing, with a horse-racing chart titled The Race for AI in BI.">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="HCI + visualization weekly digest: Nov 23–30, 2026">
+  <meta name="twitter:description" content="Visualization literacy test scores don't predict whether readers take away a chart's intended message, and two benchmarks showed AI models reading and building charts fail in ways that format checks don't catch. Vendors kept moving agents onto canvases and slides and into chat-built data apps.">
+  <meta name="twitter:image" content="https://ericalvarado.github.io/dataviz-ai-trends/images/dataviz-ai-trends-2026-race.png">
+  <meta name="twitter:image:alt" content="Infographic, Data Visualization Tech Trends 2026: What AI Is Changing, with a horse-racing chart titled The Race for AI in BI.">
+
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <p class="kicker">Weekly digest · Nov 30, 2026</p>
+      <nav class="actions" aria-label="Related">
+        <a href="../index.html">Trend report</a>
+        <a href="index.html">Weekly digests</a>
+      </nav>
+    </header>
+
+    <main>
+<article class="digest">
+<h1>HCI + visualization weekly digest: Nov 23–30, 2026</h1>
+<p><strong>Headline:</strong> This week's biggest shift was in what counts as "reading a chart well." A new study found that visualization literacy test scores don't predict whether readers take away a chart's intended message, and two benchmarks showed AI models reading and building charts fail in ways that format checks don't catch. In a short Thanksgiving week, vendors kept moving agents onto canvases and slides (FigJam, tldraw, AWS Quick) and into chat-built data apps, including one that turns a question into a headline, takeaways, and a chart (Sigma).</p>
+<p><em>Window: Mon Nov 23 – Mon Nov 30, 2026 (ET; arXiv items dated by their v1 submission date). Every link below was fetched and checked against the claim. I've labeled what's an empirical finding, what's a vendor claim, and what's my own read.</em></p>
+<h2>Research: perception, reading, and interaction</h2>
+<p><strong>1. Visualization literacy scores don't predict whether people get a chart's intended message.</strong> Pandey, Ambati, Wang, and Quadri tested whether Mini-VLAT scores predict "high-level comprehension," which they define as how closely a viewer's uncued interpretation matches the designer's intent (<a href="https://arxiv.org/abs/2611.35624">arXiv, Nov 26</a>). Each of 80 participants (27 from a university, 53 from Prolific) took the Mini-VLAT and interpreted 16 charts drawn from 40 real-world visualizations. Slanted titles, statistics, and messages were removed from the charts first. Responses were coded as No, Partial, General, or Complete Match with the intended message. <strong>Empirical finding:</strong> there was no significant relationship between Mini-VLAT scores and high-level comprehension. Most responses were General Match, and higher scores did not lead to more Complete Matches. The authors call for a VLAT that measures high-level comprehension.</p>
+<p><em>Why it matters:</em> the field's standard literacy instrument measures directed, low-level tasks, not the "what's the point of this chart" understanding that dashboards and news graphics depend on. <em>For Eric's study (my read, not tested by the authors):</em> this applies directly. Treat Mini-VLAT as a covariate, not a stand-in for comprehension, and consider the paper's designer-intent coding scheme as a dependent variable. Because the authors stripped titles and messages, this is in effect a baseline "no storytelling layer" condition, so the storytelling and comics treatments, which add exactly those cues, are the natural next comparison.</p>
+<p><strong>2. AI chart reading loses track of the image as its output gets longer.</strong> Goel, Das, and Takahashi tested five vision-language models from four model families, including a Gemma 4 31B fine-tuned on 22,285 biomedical charts, on digitizing 175 real figure panels and 300 synthetic charts (<a href="https://arxiv.org/abs/2611.35166">arXiv, Nov 25</a>). <strong>Empirical finding:</strong> on dense scatter plots, for every model, the share of extracted points that matched a real marker was lower late in the output than early. Models also copied earlier series, invented regular grids, and placed points in regions that were verifiably empty. Splitting charts into tiles raised recall from 48% to 67%, but precision decayed again within each tile. All of these errors pass schema validation.</p>
+<p><em>Why it matters:</em> "the AI read the chart for me" fails silently, and the failure grows with how much the model has to write, not with how hard the chart looks. That's a concrete caution for chart-to-data features in BI and slide tools (see item 7).</p>
+<p><strong>3. ChartInt: AI can rebuild static charts but struggles with interactive ones.</strong> Bian, Liu, Li, Guo, Gao, and Li release ChartInt, a benchmark of 2,779 annotated examples for generating code that reproduces interactive charts, covering hover, highlight, and tooltips plus editing tasks (<a href="https://arxiv.org/abs/2611.31345">arXiv, Nov 23</a>; accepted to ACM WSDM 2027). It scores <em>behavioral</em> consistency, meaning whether chart states change correctly under a scripted sequence of interactions. <strong>Benchmark result:</strong> current multimodal models do well on static charts, but their performance "drops significantly" on interactive tasks.</p>
+<p><em>Why it matters:</em> AI-built dashboards are judged by how they look in screenshots. This benchmark shows that interaction behavior, which is where exploratory analysis actually happens, is the weak spot.</p>
+<p><strong>4. Two trust experiments: AI disclosure labels change perceptions more than behavior.</strong></p>
+<ul>
+  <li>Zhou, Tu, Mittal, Krishna, Liao, and De Choudhury ran a preregistered experiment (N=500) comparing a standard "AI can make mistakes" disclaimer with structured risk communication for LLM health information (<a href="https://arxiv.org/abs/2611.31942">arXiv, Nov 24</a>). <strong>Empirical finding:</strong> with no intervention, people who understood LLMs less reported <em>higher</em> trust. Structured risk communication significantly reduced trust, more so with health-specific framing, but it did not improve confidence in deciding when to rely on the AI.</li>
+  <li>Park, Kim, Choi, Hou, and Kim ran two randomized online experiments on advice (N=1,732) (<a href="https://arxiv.org/abs/2611.37021">arXiv, Nov 27</a>). <strong>Empirical finding:</strong> labeling an answer as AI-generated substantially reduced the author's perceived authenticity, but it changed perceived information quality and willingness to use the advice much less. Intended use tracked perceived quality most closely.</li>
+</ul>
+<p><em>Why it matters:</em> both studies suggest that "label it as AI" moves attitudes more than reliance. For AI-generated charts and narratives in BI, disclosure alone is unlikely to produce calibrated use.</p>
+<p><strong>5. Generative images as tools for visual thinking in groups.</strong></p>
+<ul>
+  <li>AtoMix (Kim, Khan, Huh, Bianchi; <a href="https://arxiv.org/abs/2611.35588">arXiv, Nov 26</a>; a Creativity &amp; Cognition '26 paper posted to arXiv this week) adapts 6-3-5 brainwriting to visual ideation. It uses "atomic" prompts, canvas composition, and reuse of image fragments across participants. <strong>Empirical findings:</strong> in a formative study (N=18), participants with GenAI wrote monolithic prompts and struggled to build on one another's ideas. In a comparative study (N=24), AtoMix afforded more fine-grained interaction than the baseline and better supported collaborative visual ideation.</li>
+  <li>Kubota and colleagues analyzed a cooperative design workshop that used AI-generated images to envision future cities (<a href="https://arxiv.org/abs/2611.36135">arXiv, Nov 26</a>). <strong>Qualitative finding:</strong> across rounds of image revision, visual and spatial details got elaborated while purposes and infrastructure got less attention. Some concerns dropped out without ever being explicitly rejected, and the images made some participants' contributions more central than others.</li>
+</ul>
+<p><em>Why it matters:</em> the second study is a caution for AI-assisted sketchnoting and visual facilitation. The image steers the conversation, so facilitators need ways to trace what got lost between versions.</p>
+<p><strong>6. Provenance Lab: tracing whose voices survive an AI summary.</strong> Mahajan presents an open-source interface that links each summary sentence and claim to candidate source passages, and keeps weak, missing, and unassessed matches visible (<a href="https://arxiv.org/abs/2611.36194">arXiv, Nov 26</a>). <strong>Benchmark result:</strong> on ExplainMeetSum, the semantic model ranked a human-annotated supporting passage first 55.9% of the time (averaged over 35 meetings), so the interface shows several candidates rather than one. The author says plainly that whether it helps facilitators catch omissions <strong>is untested</strong>.</p>
+<p><em>Why it matters:</em> this is the research version of last week's vendor "show your work" theme, and it's candid about how often the first evidence link is wrong.</p>
+<p><em>Also on arXiv this week, briefly:</em></p>
+<ul>
+  <li>A perturbation-based framework showing that dimensionality-reduction methods that score well on standard distortion measures (e.g., t-SNE) can still be unstable in visually salient clusters and trajectories (<a href="https://arxiv.org/abs/2611.33523">Hasan, Jo, Fujiwara, Nov 24</a>).</li>
+  <li>IPMAN, a pruned decision-tree visualization for multiverse analyses, offered as an alternative to density plots and specification curves (<a href="https://arxiv.org/abs/2611.31563">Linde, Sun, Chan, Nov 23</a>).</li>
+  <li>A randomized study of 282 student questionnaires comparing a structured chat-plus-algorithm-visualization tutor with a text chatbot. The tutor got higher usability ratings, but there were no differences in efficiency or satisfaction (<a href="https://arxiv.org/abs/2611.31899">Li, Wang, Purwanto, Wang, Nov 24</a>).</li>
+  <li>Augmented Algorithm, which turns scanned textbook pseudocode into step-through visualizations, tested with 15 students and 6 instructors; conditionally accepted at IUI 2027 (<a href="https://arxiv.org/abs/2611.35634">Ueno, Jiang, Bryan, Nov 26</a>).</li>
+  <li>A framework that separates people's solo ability from their "collaborative ability" with LLMs (667 people, 11,008 answers) and finds the two are distinct traits (<a href="https://arxiv.org/abs/2611.36154">Riedl, Weidmann, Nov 26</a>).</li>
+</ul>
+<p><em>Quiet zones:</em> I found <strong>no new data comics or sketchnoting papers dated in the window</strong>. Crossref searches by publication date (Nov 23–30) for data comics, sketchnoting, narrative visualization, and chart perception turned up only comics-studies and education articles outside visualization research, so I left them out. TVCG and CGF items registered in the window were mostly graphics, XR, and 3D work; none were about chart perception or reading.</p>
+<h2>AI in interfaces and analytics</h2>
+<p><strong>7. Agents land on the whiteboard and the slide.</strong></p>
+<ul>
+  <li>Figma made its agent generally available in FigJam and Figma Slides on all paid plans (<a href="https://www.figma.com/blog/introducing-figma-agent-in-figjam-and-slides/">Figma, Nov 23</a>). In FigJam, it can set up brainstorming boards, build journey maps from research and data, cluster sticky notes, and turn a board of feedback into a draft spec. In Slides, a designer describes sharing a <em>screenshot of a spreadsheet</em> and having the agent populate a bar chart, "letting the agent take care of the mathematical accuracy."</li>
+  <li>tldraw launched an MCP server that lets any agent create, edit, and read real tldraw.com boards, with use cases like system diagrams, explainer diagrams, and turning rough sketches into working builds (<a href="https://tldraw.dev/blog/building-with-the-tldraw-mcp">tldraw, Nov 24</a>). <strong>These are vendor announcements.</strong></li>
+</ul>
+<p><em>Why it matters:</em> AI diagramming is moving from standalone generators into the canvases where teams already think visually. Read Figma's chart-from-screenshot workflow alongside item 2: the vendor presents accuracy as the part you can hand off, while this week's research shows image-to-data extraction is exactly where models fail silently.</p>
+<p><strong>8. Sigma's chat-built apps include a data-storytelling app with an inspectable trail.</strong> Sigma showed its full-stack app builder (private beta): describe a workflow, review the plan, then publish an app whose edits write back to warehouse tables (<a href="https://www.sigmacomputing.com/blog/build-full-stack-apps-sigma-ai">Sigma, Nov 24</a>). One demo, "Storyline," turns a plain-language sales question into a narrative, shown as "a +40.7% headline, three takeaways, and a chart." Users can then select any number to see the question asked, the SQL that ran, and the results. <strong>This is a vendor demo, not an evaluated system.</strong></p>
+<p><em>Why it matters:</em> this is the storytelling treatment, auto-generated and shipped inside BI. <em>For Eric's study (my read):</em> it's a live example of a headline-plus-takeaways layer added to a chart, the same kind of layer the item-1 study stripped out, and a useful real-world comparison for his storytelling condition.</p>
+<p><strong>9. AWS Quick adds agent-first Docs, Sheets, and Slides.</strong> At re:Invent, AWS introduced Quick Docs, Quick Sheets, and Quick Slides. In these, agents keep data up to date, comment, and make tracked edits, with a visible agent cursor (<a href="https://www.aboutamazon.com/news/aws/aws-quick-ai-for-work">Amazon, Nov 30</a>). AWS also announced an industry catalog of agents and skills, a proactive assistant, and voice mode. Quick Docs preview starts in December, and Sheets and Slides follow in January 2027. <strong>These are vendor claims and forward-dated.</strong></p>
+<p><em>Why it matters:</em> the analysis-to-deliverable step (chart → slide → memo) is being redesigned around agents that edit live, data-connected documents. That raises provenance questions about who changed a number, and when.</p>
+<p><strong>10. Omni gives its agent a "design.md" for chart conventions.</strong> Omni added context files, which are Markdown files at the org or user level, alongside its semantic layer. It also rebuilt its connectors, including support for any MCP server (<a href="https://omni.co/blog/introducing-new-connectors-and-context-files">Omni, Nov 23</a>). Its examples include a design file holding brand colors and "chart conventions," and personal files with "preferences for how you want visuals displayed." <strong>These are vendor claims.</strong></p>
+<p><em>Why it matters:</em> design guidance, not just metric definitions, is becoming machine-readable input to AI chart generation. That's a practical place to encode Tuftean or house-style rules, and a way to test whether an agent actually follows them.</p>
+<h2>Vendor horse race (LENS's judgment, not a measured ranking)</h2>
+<ul>
+  <li><strong>1. Tableau: holds.</strong> I found no verified Tableau launch dated inside the window; last week's Studio GA is still settling in.</li>
+  <li><strong>2. ThoughtSpot: holds.</strong> Nothing new dated in the window (its Customer Hosted deployment announcement was Nov 18, just outside).</li>
+  <li><strong>3. Databricks: widens its lead over Qlik.</strong> Genie Code's <code>/importBI</code> can now connect to Power BI and Tableau Cloud through Databricks-provided MCP connectors and check imported reports against the live source (Public Preview) (<a href="https://docs.databricks.com/aws/en/ai-bi/release-notes/2026">Databricks release notes, Nov 26</a>). That deepens last week's migration push into incumbents' content. I found no Qlik BI news dated in the window.</li>
+  <li><strong>Rising: Sigma.</strong> Its second straight week of shipping, this time with full-stack apps and the Storyline narrative demo (item 8).</li>
+  <li><strong>Also moving:</strong> AWS Quick (item 9) and Omni (item 10).</li>
+  <li><strong>Microsoft Power BI/Fabric:</strong> a quiet week after Ignite. The near-term change is a Copilot default switch (see Worth watching).</li>
+  <li><strong>Snowflake, Looker, Hex, Observable:</strong> no verified BI or visualization launches dated inside the window.</li>
+</ul>
+<p><strong>Open-source tooling:</strong> mostly maintenance. Two releases are worth noting:</p>
+<ul>
+  <li><a href="https://github.com/mermaid-js/mermaid/releases/tag/mermaid%4012.4.0">Mermaid 12.4.0 (Nov 27)</a> adds a beta <code>layered</code> layout for flowchart, class, state, ER, requirement, and mindmap diagrams, plus a grid layout with orthogonal edge routing. This matters for text-to-diagram and agent-generated diagrams.</li>
+  <li><a href="https://github.com/plotly/plotly.js/releases/tag/v4.3.1">plotly.js 4.3.1 (Nov 27 ET)</a> fixes hover labels on category axes that could include points from other categories, and heatmap hover that reported cell edges instead of cell centers. Both are small fixes, but they affect what readers are told about a mark.</li>
+</ul>
+<h2>Worth watching</h2>
+<p><strong>Dec 8, 2026:</strong> in Power BI and Fabric tenants, the "Microsoft Copilot" setting flips to <em>on</em> by default and the standalone Power BI Copilot setting flips to <em>off</em>. Standalone Copilot retires in January 2027 (<a href="https://learn.microsoft.com/en-us/fabric/iq/connectors/copilot-power-bi-fabric">Microsoft Learn, updated Nov 26</a>). Expect students and colleagues to meet a different chat-with-your-report experience mid-semester.</p>
+<h2>References</h2>
+<ol>
+  <li>Tapendra Pandey, Aaryani Chowdary Ambati, Arran Zeyu Wang, Ghulam Jilani Quadri. "Do Visualization Literacy Assessment Tests Account for High-Level Visualization Comprehension?" arXiv:2611.35624, Nov 26, 2026. <a href="https://arxiv.org/abs/2611.35624">https://arxiv.org/abs/2611.35624</a></li>
+  <li>Shrish Goel, Tridip Das, Dan Takahashi. "Losing Sight of the Image in Long Chart Extraction." arXiv:2611.35166, Nov 25, 2026. <a href="https://arxiv.org/abs/2611.35166">https://arxiv.org/abs/2611.35166</a></li>
+  <li>Yuhan Bian, Haoyu Liu, Siyu Li, Hanpei Guo, Jingrong Gao, Zhixu Li. "Beyond Static Charts: Benchmarking Interactive Chart-to-Code Generation for MLLMs." arXiv:2611.31345, Nov 23, 2026. <a href="https://arxiv.org/abs/2611.31345">https://arxiv.org/abs/2611.31345</a></li>
+  <li>Jiawei Zhou, Mengting Tu, Shravika Mittal, Sowmya Krishna, Q. Vera Liao, Munmun De Choudhury. "Beyond 'AI Can Make Mistakes': How Risk Communication Shapes Trust and Decision Confidence for LLMs in Health Information Seeking." arXiv:2611.31942, Nov 24, 2026. <a href="https://arxiv.org/abs/2611.31942">https://arxiv.org/abs/2611.31942</a></li>
+  <li>Minsu Park, Hyunwoo Kim, Yoonseo Choi, Yoyo Tsung-Yu Hou, Juho Kim. "AI Disclosure Penalizes Source Authenticity More Than Intended Use." arXiv:2611.37021, Nov 27, 2026. <a href="https://arxiv.org/abs/2611.37021">https://arxiv.org/abs/2611.37021</a></li>
+  <li>Heeji Jolie Kim, Anam Ahmad Khan, SeungHui Huh, Andrea Bianchi. "AtoMix: Fostering Structured Visual Ideation for Remote Groups through Atomic Composition and Cross-Pollination." arXiv:2611.35588, Nov 26, 2026. <a href="https://arxiv.org/abs/2611.35588">https://arxiv.org/abs/2611.35588</a></li>
+  <li>Yuki Kubota, Kazushi Maruya, Maki Ogawa, Taiki Fukiage, Takumi Yokosaka, Yuri Mikawa. "Negotiating Future Visions with AI-Generated Images in Cooperative Design Workshops." arXiv:2611.36135, Nov 26, 2026. <a href="https://arxiv.org/abs/2611.36135">https://arxiv.org/abs/2611.36135</a></li>
+  <li>Sachit Mahajan. "Tracing Whose Voices Survive AI Summarization: An Evidence-Linked Audit Interface for Civic Synthesis." arXiv:2611.36194, Nov 26, 2026. <a href="https://arxiv.org/abs/2611.36194">https://arxiv.org/abs/2611.36194</a></li>
+  <li>Md Afridi Hasan, Jaemin Jo, Takanori Fujiwara. "A Perturbation-Driven Framework for Sensitivity Analysis of Dimensionality Reduction." arXiv:2611.33523, Nov 24, 2026. <a href="https://arxiv.org/abs/2611.33523">https://arxiv.org/abs/2611.33523</a></li>
+  <li>Maximilian Linde, Jun Sun, Chung-hong Chan. "IPMAN: Importance-based Pruning of Multiverse Analysis visualizatioN." arXiv:2611.31563, Nov 23, 2026. <a href="https://arxiv.org/abs/2611.31563">https://arxiv.org/abs/2611.31563</a></li>
+  <li>Mingyuan Li, Duan Wang, Erick Purwanto, Yihong Wang. "Beyond Average Gains: Probing the Equity–Vulnerability Tension in Structured Visual AI for Learning." arXiv:2611.31899, Nov 24, 2026. <a href="https://arxiv.org/abs/2611.31899">https://arxiv.org/abs/2611.31899</a></li>
+  <li>Yuki Ueno, Zhuojun Jiang, Chris Bryan. "Augmented Algorithm: Generating Interactive Algorithm Visualizations from Static Textbook Pseudocode." arXiv:2611.35634, Nov 26, 2026. <a href="https://arxiv.org/abs/2611.35634">https://arxiv.org/abs/2611.35634</a></li>
+  <li>Christoph Riedl, Ben Weidmann. "Quantifying Human-AI Synergy." arXiv:2611.36154, Nov 26, 2026. <a href="https://arxiv.org/abs/2611.36154">https://arxiv.org/abs/2611.36154</a></li>
+  <li>Figma (Jinen Kamdar). "The Figma agent is now available in FigJam and Slides." Nov 23, 2026. <a href="https://www.figma.com/blog/introducing-figma-agent-in-figjam-and-slides/">https://www.figma.com/blog/introducing-figma-agent-in-figjam-and-slides/</a></li>
+  <li>tldraw (Tim Gilboy). "What we're building with the tldraw MCP." Nov 24, 2026. <a href="https://tldraw.dev/blog/building-with-the-tldraw-mcp">https://tldraw.dev/blog/building-with-the-tldraw-mcp</a></li>
+  <li>Sigma (Aria Feinberg). "How to build full stack apps in Sigma with AI." Nov 24, 2026. <a href="https://www.sigmacomputing.com/blog/build-full-stack-apps-sigma-ai">https://www.sigmacomputing.com/blog/build-full-stack-apps-sigma-ai</a></li>
+  <li>Amazon (Jigar Thakkar). "AWS Quick's new AI-native productivity tools transform how work gets done." Nov 30, 2026. <a href="https://www.aboutamazon.com/news/aws/aws-quick-ai-for-work">https://www.aboutamazon.com/news/aws/aws-quick-ai-for-work</a></li>
+  <li>Omni (Marc Dupuis). "Introducing new connectors and context files." Nov 23, 2026. <a href="https://omni.co/blog/introducing-new-connectors-and-context-files">https://omni.co/blog/introducing-new-connectors-and-context-files</a></li>
+  <li>Databricks. "AI/BI and Genie One release notes 2026" (entry: Power BI and Tableau Cloud connectors for BI imports, Public Preview). Nov 26, 2026. <a href="https://docs.databricks.com/aws/en/ai-bi/release-notes/2026">https://docs.databricks.com/aws/en/ai-bi/release-notes/2026</a></li>
+  <li>Microsoft Learn. "Microsoft Copilot in Power BI and Fabric (preview)." Updated Nov 26, 2026. <a href="https://learn.microsoft.com/en-us/fabric/iq/connectors/copilot-power-bi-fabric">https://learn.microsoft.com/en-us/fabric/iq/connectors/copilot-power-bi-fabric</a></li>
+  <li>mermaid-js/mermaid. "mermaid@12.4.0." GitHub, Nov 27, 2026. <a href="https://github.com/mermaid-js/mermaid/releases/tag/mermaid%4012.4.0">https://github.com/mermaid-js/mermaid/releases/tag/mermaid%4012.4.0</a></li>
+  <li>plotly/plotly.js. "v4.3.1." GitHub, Nov 27, 2026 (ET). <a href="https://github.com/plotly/plotly.js/releases/tag/v4.3.1">https://github.com/plotly/plotly.js/releases/tag/v4.3.1</a></li>
+</ol>
+</article>
+    </main>
+
+    <footer>
+      <p>Data Visualization Tech Trends 2026. Sources for this week are in the references.</p>
+    </footer>
+  </div>
+</body>
+</html>
