@@ -219,6 +219,18 @@ a:focus-visible {
   letter-spacing: -0.02em;
 }
 
+.digest h3 {
+  margin: 1.45rem 0 0.45rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.4;
+}
+
+.digest h2 + h3 {
+  margin-top: 0.9rem;
+}
+
 .digest-index {
   list-style: none;
   margin: 0;
