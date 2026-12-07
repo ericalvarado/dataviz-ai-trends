@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HCI + visualization weekly digest: Nov 30 – Dec 7, 2026</title>
+  <meta name="description" content="Weekly digest for Nov 30 – Dec 7, 2026. This week, research and vendors both pushed AI-produced analytic answers to &quot;show their work.&quot; The research also warned that labels and workflow tweaks alone don't calibrate reliance. A disclaimer study found that an explicit error rate cut agreement with a biased AI but didn't improve accuracy.">
+  <link rel="canonical" href="https://ericalvarado.github.io/dataviz-ai-trends/digests/2026-12-07.html">
+  <meta name="theme-color" content="#070d18">
+  <meta name="color-scheme" content="dark">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Data Visualization Tech Trends 2026">
+  <meta property="og:title" content="HCI + visualization weekly digest: Nov 30 – Dec 7, 2026">
+  <meta property="og:description" content="Weekly digest for Nov 30 – Dec 7, 2026. This week, research and vendors both pushed AI-produced analytic answers to &quot;show their work.&quot; The research also warned that labels and workflow tweaks alone don't calibrate reliance. A disclaimer study found that an explicit error rate cut agreement with a biased AI but didn't improve accuracy.">
+  <meta property="og:url" content="https://ericalvarado.github.io/dataviz-ai-trends/digests/2026-12-07.html">
+  <meta property="og:image" content="https://ericalvarado.github.io/dataviz-ai-trends/images/dataviz-ai-trends-2026-race.png">
+  <meta property="og:image:secure_url" content="https://ericalvarado.github.io/dataviz-ai-trends/images/dataviz-ai-trends-2026-race.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="2160">
+  <meta property="og:image:height" content="5277">
+  <meta property="og:image:alt" content="Infographic, Data Visualization Tech Trends 2026: What AI Is Changing, with a horse-racing chart titled The Race for AI in BI.">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="HCI + visualization weekly digest: Nov 30 – Dec 7, 2026">
+  <meta name="twitter:description" content="Weekly digest for Nov 30 – Dec 7, 2026. This week, research and vendors both pushed AI-produced analytic answers to &quot;show their work.&quot; The research also warned that labels and workflow tweaks alone don't calibrate reliance. A disclaimer study found that an explicit error rate cut agreement with a biased AI but didn't improve accuracy.">
+  <meta name="twitter:image" content="https://ericalvarado.github.io/dataviz-ai-trends/images/dataviz-ai-trends-2026-race.png">
+  <meta name="twitter:image:alt" content="Infographic, Data Visualization Tech Trends 2026: What AI Is Changing, with a horse-racing chart titled The Race for AI in BI.">
+
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <p class="kicker">Weekly digest · Dec 7, 2026</p>
+      <nav class="actions" aria-label="Related">
+        <a href="../index.html">Trend report</a>
+        <a href="index.html">Weekly digests</a>
+      </nav>
+    </header>
+
+    <main>
+<article class="digest">
+<h1>HCI + visualization weekly digest: Nov 30 – Dec 7, 2026</h1>
+<p><strong>Headline:</strong> This week, research and vendors both pushed AI-produced analytic answers to "show their work." The research also warned that labels and workflow tweaks alone don't calibrate reliance. A disclaimer study found that an explicit error rate cut agreement with a biased AI but didn't improve accuracy. An evidence-first study raised the sense of ownership but not accuracy a week later. Vendors shipped answer citations and explanation panels (Sigma, ThoughtSpot). On the perception side, two experiments showed that practice can reorder which uncertainty visualization "wins."</p>
+<p><strong>Window:</strong> Mon Nov 30 – Mon Dec 7, 2026 (ET; arXiv items dated by their v1 submission date). Every link below was fetched and checked against the claim. I've labeled what's an empirical finding, what's a vendor claim, and what's my own read.</p>
+<h2>Research: perception, reading, and interaction</h2>
+<h3>1. Practice can change which uncertainty visualization performs best</h3>
+<p>Files, Marusich, and Dennison posted two companion papers. The first is a short review, to appear at the IEEE VIS 2026 Uncertainty Visualization Workshop (<a href="https://arxiv.org/abs/2612.00309">arXiv, Nov 30</a>). It summarizes evidence that purposeful practice can substantially improve task performance and that the rank order of visualizations can change from before to after practice. The second reports two online experiments on vehicle-trajectory interception (<a href="https://arxiv.org/abs/2612.00233">arXiv, Nov 30</a>). <strong>Empirical findings:</strong> in Experiment 1 (N=256), performance improved substantially with practice. Afterward, spaghetti plots and density-contour plots slightly outperformed two single-most-likely-trajectory displays, and all four far outperformed a start/end-points-only display. In the harder Experiment 2 (N=250), spaghetti and density-contour displays substantially outperformed the others. The authors suggest that differences among distributional displays "might be short-lived" once people get iterated practice with feedback.</p>
+<p><strong>Why it matters / for Eric's study (my read):</strong> a single-exposure, between-subjects comparison of Tuftean, storytelling, and data comics conditions may partly measure novelty and unfamiliarity rather than the format itself. Adding a few repeated trials, or a practice block before the measured trials, would show whether any format advantage holds up.</p>
+<h3>2. One integrated display beats making readers add across heatmaps</h3>
+<p>Hambauer, Rosenberger, Veitl, Zschech, and Kraus ran a pre-registered between-subjects experiment (N=92) on reading feature interactions in generalized additive models. They compared heatmaps, line plots, and a cumulative display that integrates main and interaction effects (<a href="https://arxiv.org/abs/2612.02132">arXiv, Dec 1; HICSS preprint</a>). <strong>Empirical finding:</strong> compared with heatmaps, cumulative displays improved accuracy by 60% and cut completion time by 43%.</p>
+<p><strong>Why it matters:</strong> it's a clean, current test of the information-integration principle: don't make readers combine values across separate views. For Eric (my read): this is evidence to cite when you justify how much integration and annotation each treatment carries, since the storytelling and comics conditions also integrate information for the reader.</p>
+<h3>3. Deliberately "less accurate," playful encodings in a museum: visitors liked them, staff didn't</h3>
+<p>Solen, Bucci, and Munzner deployed "visual fingerprints" at the Beaty Biodiversity Museum (<a href="https://arxiv.org/abs/2612.00539">arXiv, Nov 30</a>). The designs intentionally broke the museum's norms: a non-taxonomic dataset, space-filling and less perceptually accurate encodings, no specific intended takeaway, vibrant colors, and wordplay. <strong>Findings (surveys and discussions):</strong> most visitor respondents liked the fingerprints and found them interesting, and many reported using them as intended. Manager, interpreter, and visitor responses differed significantly, and interpreters strongly disliked the design at first. In a separate EuroVis 2027 paper, Solen, Davidson, Wall, and Munzner present FITVis, a shareable fitness-intensity visualization evaluated in a 3-week diary study with 13 participants (<a href="https://arxiv.org/abs/2612.01156">arXiv, Dec 1</a>). They report that its encoding choices aligned with participants' mental models.</p>
+<p><strong>Why it matters / for Eric's study (my read):</strong> this is a field case of trading perceptual accuracy for engagement, the same axis that separates a Tuftean condition from storytelling and comics conditions. It also shows that the audience and the gatekeepers (here, staff) can judge the same design very differently.</p>
+<h3>4. Human-AI reliance: disclaimers and "decide first" designs move attitudes more than accuracy</h3>
+<ul>
+  <li><strong>Disclaimer wording.</strong> Zellner and Nov ran an online experiment (N=266) in which participants judged equipment-maintenance cases alone, then with a systematically biased AI that showed a disclaimer, then alone again (<a href="https://arxiv.org/abs/2612.07938">arXiv, Dec 4</a>). <strong>Empirical findings:</strong> participants agreed with 41% of incorrect recommendations when the disclaimer gave a numeric error rate (25%), 51% with the generic "can make mistakes," and 62% with no disclaimer. The numeric error rate also led people to reject more correct recommendations, and decision accuracy didn't differ across conditions. After assistance ended, people in every condition shifted toward the AI's bias, and no disclaimer significantly reduced that shift. First-person wording was associated with a larger shift than third-person wording.</li>
+  <li><strong>Evidence-first versus answer-first.</strong> Trattner, Wessel, Lysova, and Starke ran a two-session experiment on health-claim verification (552 participants practised; 474 returned about eight days later) (<a href="https://arxiv.org/abs/2612.05758">arXiv, Dec 3; HumaneLLM workshop at IUI 2027 submission</a>). <strong>Empirical finding:</strong> evidence-first participants reported more ownership of their judgments but weren't more accurate a week later: 67.2% correct, versus 70.0% after answer-first and 68.4% after source-only practice (evidence-first vs. answer-first p=.052). The assistant was scripted and always correct.</li>
+</ul>
+<p><strong>Why it matters:</strong> both studies add to last week's pattern. A label or a reordered workflow shifts what people say and how often they agree, but not, by itself, how accurate they are. For AI-generated charts in BI tools, that argues for measuring later unaided accuracy, not just trust ratings.</p>
+<h2>AI in interfaces and analytics</h2>
+<h3>5. marimo-lens: giving analysis agents the computation and intent behind a chart</h3>
+<p>Gyarmati, Manz, Moritz, and El-Assady observe that when analysts point a coding agent at a chart bar or a report number, the agent usually gets only the output, often as a screenshot (<a href="https://arxiv.org/abs/2612.05904">arXiv, Dec 3</a>). Drawing on 7,293 Observable notebook histories, they build a provenance graph that spans view, computation, and intent, and they implement it as open-source <a href="https://github.com/marimo-team/marimo-lens">marimo-lens</a>. <strong>Empirical findings (three experiments on public team notebooks):</strong> every agent with marimo-lens located the computation behind a pointed-at output more accurately and reported the earlier requests behind it. Agents that can't read images used far fewer input tokens. When a new request conflicted with an earlier one, agents with marimo-lens undid the earlier change far less often.</p>
+<p><strong>Why it matters:</strong> "point at the chart and ask the agent" is becoming a standard way to work with an analysis agent. This paper shows that without provenance, agents can silently undo earlier analytic decisions.</p>
+<h3>6. NLtoInsight: multi-agent natural-language exploration of terabyte- to petabyte-scale data</h3>
+<p>Eliza, Salinas, Li, Panta, Sahistan, Gooch, and Pascucci present a multi-agent framework, submitted to TVCG, that lets non-visualization experts explore very large scientific datasets (<a href="https://arxiv.org/abs/2612.04801">arXiv, Dec 3</a>). <strong>Evaluation:</strong> across four datasets and 88 natural-language queries on commodity hardware, its results were valid for 76.2% of key insights, versus 56.4% for a single-agent ReAct baseline given the same inputs. The authors also ran user studies with domain scientists and visualization experts.</p>
+<p><strong>Why it matters:</strong> it's an early quantified comparison of multi-agent versus single-agent designs for agentic visual analytics. Note that "valid key insights" is the authors' own metric.</p>
+<h3>7. AI chart readers stumble on pictorial charts</h3>
+<p>Xu, Yan, Shuai, Chen, and Yang find that multimodal LLMs degrade substantially on semantically equivalent variants of standard charts, such as charts without data labels or pictorial charts. They introduce the ChartPairs dataset and the ChartAlign method (<a href="https://arxiv.org/abs/2612.03124">arXiv cs.CV, Dec 2</a>). <strong>Benchmark result:</strong> across eight MLLMs, ChartAlign improved pictorial-chart QA accuracy by 9.3 to 22.7 percentage points while largely preserving performance on standard charts.</p>
+<p><strong>Why it matters / for Eric (my read):</strong> the authors attribute the degradation to models relying on text cues and standard shapes. That's a caution if any AI tool is used to check, summarize, or code responses to illustrated or comic-style stimuli.</p>
+<h3>8. ChromaScribe: source-grounded visualization for AI-assisted qualitative coding</h3>
+<p>Chen, Bhyri, Rathod, and Kong present a color-coded visualization that links AI-applied codes to synchronized transcript and audio evidence, and they studied it with 21 qualitative researchers (<a href="https://arxiv.org/abs/2612.07051">arXiv, Dec 4</a>). <strong>Findings:</strong> participants saw uses in navigation, cross-case comparison, and pattern recognition. They flagged visual complexity and initial learnability as concerns, and they wanted disclosures about uncertainty, data reuse, model training, and bias. The mean SUS score was 79.9.</p>
+<p><strong>Why it matters:</strong> this is the same "connect AI output to source evidence" principle as item 5, applied to the qualitative analysis Eric may use for open-ended study responses.</p>
+<h2>Vendors: BI and viz platforms</h2>
+<h3>9. The week in platforms: citations, explanations, and governed metrics for agents</h3>
+<ul>
+  <li><strong>Microsoft Power BI / Fabric:</strong> per Microsoft's documentation, on <strong>Dec 8, 2026</strong> the standalone Power BI Copilot tenant setting switches to off by default, and the new Microsoft Copilot in Power BI and Fabric (preview) switches to on. Standalone Power BI Copilot and App Copilot retire on Jan 15, 2027 (<a href="https://learn.microsoft.com/en-us/fabric/iq/connectors/copilot-power-bi-fabric">Microsoft Learn</a>).</li>
+  <li><strong>Sigma:</strong> Assistant's contextual citations and analysis breakdowns are now GA. Cited values link to the query results that support them, and a plain-language breakdown shows the sources, filters, calculations, SQL, and lineage (<a href="https://help.sigmacomputing.com/changelog/2026-12-04">Sigma changelog, Dec 4</a>). Sigma also launched editable pivot tables in public beta, which write edits back to the warehouse (<a href="https://www.sigmacomputing.com/blog/editable-pivot-tables">Sigma blog, Dec 1</a>).</li>
+  <li><strong>ThoughtSpot:</strong> the December 26.12 release notes list an explanation panel in Spotter answers (GA) that shows how a question was interpreted and which columns and tables were used. Admins also get monitoring of Spotter usage and conversations (<a href="https://docs.thoughtspot.com/cloud/26.11.0.cl/coming-soon-26-12-0-cl">ThoughtSpot docs</a>).</li>
+  <li><strong>Databricks:</strong> Unity Catalog Semantics added query-time joins and relationship constraints (Beta), so agents can compose independently governed metric views in SQL (<a href="https://www.databricks.com/blog/beyond-semantic-model-composable-metrics-ai-agents">Databricks blog, Dec 3</a>). AI/BI dashboards gained custom tooltips, and Genie Agents can now analyze files in volumes (GA) (<a href="https://docs.databricks.com/aws/en/ai-bi/release-notes/2026">AI/BI release notes, Dec 3–4</a>).</li>
+  <li><strong>Snowflake (horse race):</strong> Q3 FY2027 product revenue was $1.68B, up 45% year over year (versus 29% a year earlier), and the CEO says CoWork is in over 8,500 accounts (<a href="https://www.sec.gov/Archives/edgar/data/1640147/000164014726000046/fy2027q3earnings.htm">Snowflake earnings release, Dec 2</a>). These are company-reported figures.</li>
+  <li><strong>Tableau:</strong> Tableau is promoting a free 14-day trial of Tableau Studio, its agentic authoring workspace (<a href="https://www.linkedin.com/posts/tableau-software_tableau-studio-trial-activity-7533575877398401026-r9BB">Tableau on LinkedIn</a>). Studio reached GA with 2026.3.1 on Nov 17 (<a href="https://affectgroup.com/blog/tableau-studio-and-data-apps-ai-agents-skills-and-headless-authoring/">Affect Group, Dec 3; third-party summary</a>).</li>
+</ul>
+<p><strong>Why it matters (my read):</strong> vendors are converging on inspectability features such as citations, explanation panels, and governed metric definitions. The research in item 4 suggests these will shape trust, but nobody has yet shown they improve the accuracy of decisions made with AI answers.</p>
+<h2>Worth watching</h2>
+<p>Microsoft's Dec 8 default switch and the Jan 15 retirement move Power BI users onto a single Microsoft Copilot. Watch whether it gets the answer citations and explanation panels that Sigma and ThoughtSpot just shipped, and whether anyone measures what those features do to accuracy, not just trust.</p>
+<h2>References</h2>
+<ol>
+  <li>Files, B. T., Marusich, L. R., &amp; Dennison, M. S. "Practice improves performance with uncertainty visualization tasks." arXiv:2612.00309, Nov 30, 2026. <a href="https://arxiv.org/abs/2612.00309">https://arxiv.org/abs/2612.00309</a></li>
+  <li>Files, B. T., Marusich, L. R., &amp; Dennison, M. S. "Visualizing distributions of vehicle trajectories through naturalistic environments." arXiv:2612.00233, Nov 30, 2026. <a href="https://arxiv.org/abs/2612.00233">https://arxiv.org/abs/2612.00233</a></li>
+  <li>Hambauer, N., Rosenberger, J., Veitl, M., Zschech, P., &amp; Kraus, M. "Beyond Heatmaps: Evaluating More Effective Feature Interaction Visualizations for Generalized Additive Models." arXiv:2612.02132, Dec 1, 2026. <a href="https://arxiv.org/abs/2612.02132">https://arxiv.org/abs/2612.02132</a></li>
+  <li>Solen, M., Bucci, P. H., &amp; Munzner, T. "Deviations From the Norm: Provoking Epistemological Clashes through Alternatively-Designed Museum Visual Fingerprints." arXiv:2612.00539, Nov 30, 2026. <a href="https://arxiv.org/abs/2612.00539">https://arxiv.org/abs/2612.00539</a></li>
+  <li>Solen, M., Davidson, T. J., Wall, E., &amp; Munzner, T. "FITVis: Shareable Fitness Intensity over Time Visualization." arXiv:2612.01156, Dec 1, 2026. <a href="https://arxiv.org/abs/2612.01156">https://arxiv.org/abs/2612.01156</a></li>
+  <li>Zellner, K., &amp; Nov, O. "'This AI Can Make Mistakes': How Disclaimer Wording Affects Reliance on a Biased AI." arXiv:2612.07938, Dec 4, 2026. <a href="https://arxiv.org/abs/2612.07938">https://arxiv.org/abs/2612.07938</a></li>
+  <li>Trattner, C., Wessel, T. J., Lysova, Y., &amp; Starke, A. "Deciding before AI advice: Greater perceived ownership, no later advantage in health-claim verification." arXiv:2612.05758, Dec 3, 2026. <a href="https://arxiv.org/abs/2612.05758">https://arxiv.org/abs/2612.05758</a></li>
+  <li>Gyarmati, P. F., Manz, T., Moritz, D., &amp; El-Assady, M. "Where Did This Come From, and Why? Giving Agents the Computation and Intent Behind Every Output with marimo-lens." arXiv:2612.05904, Dec 3, 2026. <a href="https://arxiv.org/abs/2612.05904">https://arxiv.org/abs/2612.05904</a></li>
+  <li>marimo-team. "marimo-lens" (GitHub repository). Accessed Dec 7, 2026. <a href="https://github.com/marimo-team/marimo-lens">https://github.com/marimo-team/marimo-lens</a></li>
+  <li>Eliza, I. J., Salinas, A., Li, Z., Panta, A., Sahistan, A., Gooch, A., &amp; Pascucci, V. "NLtoInsight: A Multi-Agent Framework for Large Scale Scientific Data Exploration." arXiv:2612.04801, Dec 3, 2026. <a href="https://arxiv.org/abs/2612.04801">https://arxiv.org/abs/2612.04801</a></li>
+  <li>Xu, J., Yan, L., Shuai, Z., Chen, Y., &amp; Yang, W. "ChartAlign: Decoder-Free Visual Adaptation for Pictorial Chart Understanding in Large MLLMs." arXiv:2612.03124, Dec 2, 2026. <a href="https://arxiv.org/abs/2612.03124">https://arxiv.org/abs/2612.03124</a></li>
+  <li>Chen, E., Bhyri, N., Rathod, V., &amp; Kong, H. "Tracing AI-Assisted Codes to Multimodal Interview Evidence: A Usability Study of ChromaScribe." arXiv:2612.07051, Dec 4, 2026. <a href="https://arxiv.org/abs/2612.07051">https://arxiv.org/abs/2612.07051</a></li>
+  <li>Microsoft. "Microsoft Copilot in Power BI and Fabric (preview)." Microsoft Learn, accessed Dec 7, 2026. <a href="https://learn.microsoft.com/en-us/fabric/iq/connectors/copilot-power-bi-fabric">https://learn.microsoft.com/en-us/fabric/iq/connectors/copilot-power-bi-fabric</a></li>
+  <li>Sigma Computing. "What's New — December 4, 2026." Sigma Documentation, Dec 4, 2026. <a href="https://help.sigmacomputing.com/changelog/2026-12-04">https://help.sigmacomputing.com/changelog/2026-12-04</a></li>
+  <li>Devalla, A. (Sigma Computing). "Introducing editable pivot tables: Plan right in the grid." Dec 1, 2026. <a href="https://www.sigmacomputing.com/blog/editable-pivot-tables">https://www.sigmacomputing.com/blog/editable-pivot-tables</a></li>
+  <li>ThoughtSpot. "December 2026 26.12.0.cl" (coming-soon release notes). ThoughtSpot Documentation, accessed Dec 7, 2026. <a href="https://docs.thoughtspot.com/cloud/26.11.0.cl/coming-soon-26-12-0-cl">https://docs.thoughtspot.com/cloud/26.11.0.cl/coming-soon-26-12-0-cl</a></li>
+  <li>Eubank, C., Talbot, J., Wang, C., Zhang, M., &amp; Efeoglu, C. (Databricks). "Beyond the semantic model: composable metrics for AI agents." Dec 3, 2026. <a href="https://www.databricks.com/blog/beyond-semantic-model-composable-metrics-ai-agents">https://www.databricks.com/blog/beyond-semantic-model-composable-metrics-ai-agents</a></li>
+  <li>Databricks. "AI/BI and Genie One release notes 2026." Last updated Dec 4, 2026. <a href="https://docs.databricks.com/aws/en/ai-bi/release-notes/2026">https://docs.databricks.com/aws/en/ai-bi/release-notes/2026</a></li>
+  <li>Snowflake Inc. "Snowflake Reports Financial Results for the Third Quarter of Fiscal 2027." Dec 2, 2026 (SEC exhibit). <a href="https://www.sec.gov/Archives/edgar/data/1640147/000164014726000046/fy2027q3earnings.htm">https://www.sec.gov/Archives/edgar/data/1640147/000164014726000046/fy2027q3earnings.htm</a></li>
+  <li>Tableau. "More freedom to build. More confidence to act." (LinkedIn post on the Tableau Studio trial), accessed Dec 7, 2026. <a href="https://www.linkedin.com/posts/tableau-software_tableau-studio-trial-activity-7533575877398401026-r9BB">https://www.linkedin.com/posts/tableau-software_tableau-studio-trial-activity-7533575877398401026-r9BB</a></li>
+  <li>Affect Group. "Tableau Studio and Data Apps: AI Agents, Skills and Headless Authoring." Dec 3, 2026. <a href="https://affectgroup.com/blog/tableau-studio-and-data-apps-ai-agents-skills-and-headless-authoring/">https://affectgroup.com/blog/tableau-studio-and-data-apps-ai-agents-skills-and-headless-authoring/</a></li>
+</ol>
+</article>
+    </main>
+
+    <footer>
+      <p>Data Visualization Tech Trends 2026. Sources for this week are in the references.</p>
+    </footer>
+  </div>
+</body>
+</html>
