@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HCI + visualization weekly digest: Dec 7–14, 2026</title>
+  <meta name="description" content="Weekly digest for Dec 7–14, 2026. Analytics agents shift from answering questions to running investigations; research says verifying the system's reading is the new bottleneck.">
+  <link rel="canonical" href="https://ericalvarado.github.io/dataviz-ai-trends/digests/2026-12-14.html">
+  <meta name="theme-color" content="#070d18">
+  <meta name="color-scheme" content="dark">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Data Visualization Tech Trends 2026">
+  <meta property="og:title" content="HCI + visualization weekly digest: Dec 7–14, 2026">
+  <meta property="og:description" content="Weekly digest for Dec 7–14, 2026. Analytics agents shift from answering questions to running investigations; research says verifying the system's reading is the new bottleneck.">
+  <meta property="og:url" content="https://ericalvarado.github.io/dataviz-ai-trends/digests/2026-12-14.html">
+  <meta property="og:image" content="https://ericalvarado.github.io/dataviz-ai-trends/images/dataviz-ai-trends-2026-race.png">
+  <meta property="og:image:secure_url" content="https://ericalvarado.github.io/dataviz-ai-trends/images/dataviz-ai-trends-2026-race.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="2160">
+  <meta property="og:image:height" content="5277">
+  <meta property="og:image:alt" content="Infographic, Data Visualization Tech Trends 2026: What AI Is Changing, with a horse-racing chart titled The Race for AI in BI.">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="HCI + visualization weekly digest: Dec 7–14, 2026">
+  <meta name="twitter:description" content="Weekly digest for Dec 7–14, 2026. Analytics agents shift from answering questions to running investigations; research says verifying the system's reading is the new bottleneck.">
+  <meta name="twitter:image" content="https://ericalvarado.github.io/dataviz-ai-trends/images/dataviz-ai-trends-2026-race.png">
+  <meta name="twitter:image:alt" content="Infographic, Data Visualization Tech Trends 2026: What AI Is Changing, with a horse-racing chart titled The Race for AI in BI.">
+
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <p class="kicker">Weekly digest · Dec 14, 2026</p>
+      <nav class="actions" aria-label="Related">
+        <a href="../index.html">Trend report</a>
+        <a href="index.html">Weekly digests</a>
+      </nav>
+    </header>
+
+    <main>
+<article class="digest">
+<h1>HCI + visualization weekly digest: Dec 7–14, 2026</h1>
+<p class="headline"><strong>The week's biggest shift:</strong> analytics agents moved from answering one question to running whole investigations on their own (Tableau, Databricks, Microsoft), while new research argues the real work is now checking what the system understood the analyst to mean.</p>
+
+<h2>1. Research</h2>
+
+<h3>LLM-era visual analytics widened what can be asked, not what analysts can check</h3>
+<p>Liu and Chen coded 119 visual analytics systems and studies (69 before LLMs, 46 LLM-based, 4 human-interpreted) plus 6 benchmarks, with a framework for the gap between what an analyst meant and what the system inferred. <em>Empirical (systematic review/coding):</em> a selection usually fixes only the referent (41 of 56 systems that accept one). LLM-based systems more often show an interpreted constraint with no control to change it (12 of 46, against 5 of 69). Only 11 of 119 measure agreement with what the analyst meant, and none since 2023 asks before the analyst sees the output. <a href="https://arxiv.org/abs/2612.14499">arXiv:2612.14499</a> (Dec 9).</p>
+<p><strong>Why it matters:</strong> it gives you a coding scheme for trust in chat-delivered charts and a clear measurement gap. It isn't about representation style, so its link to the Tuftean vs. storytelling vs. data comics study is indirect: it suggests also measuring whether readers interpret each format as intended.</p>
+
+<h3>Redundant multisensory encodings help when vision is compromised</h3>
+<p>Rey, Bellucci, Díaz and Aedo ran a within-subjects study (n = 52) of a 3D point-cloud visualization in VR that encoded one variable redundantly as node radius, pitch and vibration intensity. <em>Empirical:</em> redundant mappings improved performance metrics when the visual modality might be compromised. User experience varied, which points to a need for training on artificial codes such as vibration. <a href="https://arxiv.org/abs/2612.10668">arXiv:2612.10668</a> (Dec 7).</p>
+<p><strong>Why it matters:</strong> it's a recent design for testing redundant encoding against efficiency, accuracy and workload. <em>Interpretation:</em> data comics and storytelling formats also repeat information across text and image, so this measurement approach could carry over.</p>
+
+<h3>"The code ran" is not "the chart is right": verified multi-agent NL2Vis</h3>
+<p>Yavari, Gagné and Hong describe a multi-agent natural-language-to-visualization pipeline that returns code only after it runs and draws a chart. <em>Empirical (benchmark):</em> on VisEval it produced a first executed program on 135 of 150 items, against 14 of 150 for a minimal coding agent on the same model, with fewer executions on average (1.16 vs. 3.06). Legality, meaning whether the chart was correct, was tied (82 vs. 81 of 150; McNemar p = 1.00). Accepted at the AgenticSE workshop at AAAI-27 (non-archival). <a href="https://arxiv.org/abs/2612.13330">arXiv:2612.13330</a> (Dec 8).</p>
+<p><strong>Why it matters:</strong> reliability went up sharply but correctness did not move. Any AI-generated chart, including study stimuli, still needs a human check against the data.</p>
+
+<h3>"Chat-first" analytics: the LLM interprets, validated methods compute</h3>
+<p>Ulrich Matter proposes three principles for conversational analytics: keep interpretation separate from computation, use pre-validated methods instead of generated code, and send only metadata and aggregates, never the dataset. His prompt2analytics library, written in Rust, exposes 143 statistical and econometric methods over the Model Context Protocol. <em>Position paper and system description, not a user study.</em> <a href="https://arxiv.org/abs/2612.11415">arXiv:2612.11415</a> (Dec 7).</p>
+<p><strong>Why it matters:</strong> it's a clear alternative to the "upload to a chatbot" workflow that the paper calls hard to verify, hard to reproduce and a privacy problem. That workflow is relevant to how participants and practitioners will meet AI analytics.</p>
+
+<h3>Visualizing how uncertainty moves through LLM reasoning</h3>
+<p>İlgen presents UNTRACE, a visual analytics framework that samples several reasoning chains per question, aligns their steps, and shows seven uncertainty dynamics (emergence, accumulation, amplification, divergence, propagation, collapse, resolution) in coordinated overview, trajectory and flow views. <em>System paper.</em> <a href="https://arxiv.org/abs/2612.14917">arXiv:2612.14917</a> (Dec 9).</p>
+<p><strong>Why it matters:</strong> it's a new case of visualization used to calibrate trust in AI, next to the uncertainty-visualization literature.</p>
+
+<h2>2. AI in interfaces and analytics</h2>
+
+<h3>Tableau explains how its autonomous analytics agent investigates</h3>
+<p>Salesforce explained how Proactive Intelligence in Tableau Next works: Tableau Agent runs investigations on a schedule from the Tableau Semantics model and returns ranked "Autonomous Insights" with evidence and recommended actions, in five phases starting with "Brainstorm". The post frames the agent as doing the legwork while people make the call. <em>Vendor description.</em> <a href="https://www.salesforce.com/blog/proactive-intelligence-under-the-hood-autonomous-insights/">Salesforce blog</a> (Dec 11).</p>
+<p><strong>Why it matters:</strong> analytics shifts from reading dashboards to reviewing findings an agent proposes, which is the verification problem in Liu and Chen's paper.</p>
+
+<h3>Databricks makes Genie industry-specific; Microsoft consolidates Copilot</h3>
+<p>Databricks launched Genie for Financial Services, the first Genie for Industries offering, with five "Context Engines" (credit risk, finance and treasury, anti-money laundering, underwriting, investment research). Manufacturing, retail, and healthcare and life sciences follow in January 2027 (<a href="https://www.databricks.com/company/newsroom/press-releases/databricks-launches-genie-financial-services">Databricks press release</a>, Dec 10). Flash, the faster Agent mode in Genie Agents, reached general availability on Dec 11 (<a href="https://docs.databricks.com/aws/en/ai-bi/release-notes/2026">release notes</a>). Microsoft is retiring standalone Power BI Copilot on Jan 15, 2027 in favor of Microsoft Copilot in Power BI and Fabric (<a href="https://community.fabric.microsoft.com/blog/fbc_pbiupdatesblog/retiring-standalone-power-bi-copilot-in-favor-of-microsoft-copilot-preview/5454486">Fabric blog</a>, Dec 7). Per Power BI Weekly, the new experience turns on by default from Dec 18 (<a href="https://powerbiweekly.info/latest/">Issue 387</a>, Dec 11). Power BI Desktop also added "Open in VS Code", which hands a project to GitHub Copilot and the Power BI Authoring plugin (<a href="https://community.fabric.microsoft.com/blog/fbc_pbiupdatesblog/agentic-analytics-launcher-from-power-bi-desktop-with-vs-code/5438369">Fabric blog</a>, Dec 10).</p>
+<p><strong>Why it matters:</strong> conversational BI is splitting into domain-packaged agents (Databricks) and one assistant across a whole suite (Microsoft).</p>
+
+<h3>BI moves into general-purpose assistants</h3>
+<p>Sigma's plugin is now listed in Anthropic's official Claude plugin marketplace, so users can query governed data and build Sigma dashboards from a Claude conversation (<a href="https://www.sigmacomputing.com/blog/sigma-plugin-claude">Sigma blog</a>, Dec 12). Google put Ask Advisor, a conversational and agentic Gemini-based experience that diagnoses metric changes, into beta in Google Analytics for English-language properties (<a href="https://blog.google/products/marketingplatform/analytics/end-of-year-analytics/">Google blog</a>, Dec 8).</p>
+<p><strong>Why it matters:</strong> more charts will be made and read inside chat, away from the BI tool's own design guardrails.</p>
+
+<h2>3. Vendor horse race (short)</h2>
+<ul>
+<li><strong>Tableau/Salesforce:</strong> leaning hardest on autonomous, scheduled agents (Autonomous Insights).</li>
+<li><strong>Databricks:</strong> verticalizing Genie by industry. Flash GA and Genie One scheduling and artifact updates (Dec 10–11).</li>
+<li><strong>Microsoft Power BI/Fabric:</strong> consolidating on one Microsoft Copilot and pushing agentic authoring into VS Code.</li>
+<li><strong>Sigma:</strong> distribution through Claude's marketplace.</li>
+<li><em>Interpretation:</em> the race this week was over where analysis happens (scheduled agents, general assistants, IDEs), not over new chart types. No major Looker, Qlik, ThoughtSpot, Hex, Observable or Snowflake BI launches were found inside Dec 7–14.</li>
+</ul>
+
+<h2>4. Open-source libraries</h2>
+<p>No notable releases this week. The latest Observable Plot (0.6.19, Nov 5) and Vega-Lite (6.5.0, Oct 8) releases are older than the 7-day window.</p>
+
+<p class="watch"><strong>Worth watching:</strong> the Dec 18 default switch to Microsoft Copilot in Power BI, and Databricks' January 2027 Genie for Industries releases. Both put more chart-making in front of non-analysts through chat.</p>
+
+<h2>References</h2>
+<ol>
+<li>Liu, D., &amp; Chen, Y. "Multimodal Intent Modeling in Visual Analytics: Channels, Context, and Interpretation Before and After LLMs." arXiv:2612.14499, Dec 9, 2026. <a href="https://arxiv.org/abs/2612.14499">https://arxiv.org/abs/2612.14499</a></li>
+<li>Rey, A., Bellucci, A., Díaz, P., &amp; Aedo, I. "The more the better? Multisensory redundant mappings to convey information in abstract visualizations." arXiv:2612.10668, Dec 7, 2026. <a href="https://arxiv.org/abs/2612.10668">https://arxiv.org/abs/2612.10668</a></li>
+<li>Yavari, A., Gagné, C., &amp; Hong, J. "Execution-Verified Multiagent Pipelines for Natural Language Visualization Code Generation." arXiv:2612.13330, Dec 8, 2026. <a href="https://arxiv.org/abs/2612.13330">https://arxiv.org/abs/2612.13330</a></li>
+<li>Matter, U. "Chat-First Data Analytics." arXiv:2612.11415, Dec 7, 2026. <a href="https://arxiv.org/abs/2612.11415">https://arxiv.org/abs/2612.11415</a></li>
+<li>İlgen, B. "UNTRACE: Visual Analytics of Uncertainty Dynamics in LLM Reasoning Traces." arXiv:2612.14917, Dec 9, 2026. <a href="https://arxiv.org/abs/2612.14917">https://arxiv.org/abs/2612.14917</a></li>
+<li>Drake, J., &amp; Knell, L. "Proactive Intelligence Under the Hood: What the Agent Does, What Guides Your Action." Salesforce, Dec 11, 2026. <a href="https://www.salesforce.com/blog/proactive-intelligence-under-the-hood-autonomous-insights/">https://www.salesforce.com/blog/proactive-intelligence-under-the-hood-autonomous-insights/</a></li>
+<li>Databricks. "Databricks Launches Genie for Financial Services." Press release, Dec 10, 2026. <a href="https://www.databricks.com/company/newsroom/press-releases/databricks-launches-genie-financial-services">https://www.databricks.com/company/newsroom/press-releases/databricks-launches-genie-financial-services</a></li>
+<li>Databricks. "AI/BI and Genie One release notes 2026." Databricks documentation, entries Dec 10–11, 2026. <a href="https://docs.databricks.com/aws/en/ai-bi/release-notes/2026">https://docs.databricks.com/aws/en/ai-bi/release-notes/2026</a></li>
+<li>Microsoft Fabric Community (haileysteffens). "Retiring standalone Power BI Copilot in favor of Microsoft Copilot (Preview)." Dec 7, 2026. <a href="https://community.fabric.microsoft.com/blog/fbc_pbiupdatesblog/retiring-standalone-power-bi-copilot-in-favor-of-microsoft-copilot-preview/5454486">https://community.fabric.microsoft.com/blog/fbc_pbiupdatesblog/retiring-standalone-power-bi-copilot-in-favor-of-microsoft-copilot-preview/5454486</a></li>
+<li>Microsoft Fabric Community (jacindaeng). "Agentic Analytics Launcher from Power BI Desktop with VS Code." Dec 10, 2026. <a href="https://community.fabric.microsoft.com/blog/fbc_pbiupdatesblog/agentic-analytics-launcher-from-power-bi-desktop-with-vs-code/5438369">https://community.fabric.microsoft.com/blog/fbc_pbiupdatesblog/agentic-analytics-launcher-from-power-bi-desktop-with-vs-code/5438369</a></li>
+<li>Power BI Weekly. "Issue 387." Dec 11, 2026. <a href="https://powerbiweekly.info/latest/">https://powerbiweekly.info/latest/</a></li>
+<li>Sigma Computing. "The Sigma plugin is now in the Claude Marketplace." Dec 12, 2026. <a href="https://www.sigmacomputing.com/blog/sigma-plugin-claude">https://www.sigmacomputing.com/blog/sigma-plugin-claude</a></li>
+<li>Google. "See what worked in 2026 before you plan 2027, with Ask Advisor in Google Analytics." Dec 8, 2026. <a href="https://blog.google/products/marketingplatform/analytics/end-of-year-analytics/">https://blog.google/products/marketingplatform/analytics/end-of-year-analytics/</a></li>
+<li>Observable. "Releases · observablehq/plot." GitHub (v0.6.19, Nov 5, 2026). <a href="https://github.com/observablehq/plot/releases">https://github.com/observablehq/plot/releases</a></li>
+<li>Vega. "vega-lite CHANGELOG.md." GitHub (6.5.0, Oct 8, 2026). <a href="https://github.com/vega/vega-lite/blob/main/CHANGELOG.md">https://github.com/vega/vega-lite/blob/main/CHANGELOG.md</a></li>
+</ol>
+</article>
+    </main>
+
+    <footer>
+      <p>Data Visualization Tech Trends 2026. Sources for this week are in the references.</p>
+    </footer>
+  </div>
+</body>
+</html>
