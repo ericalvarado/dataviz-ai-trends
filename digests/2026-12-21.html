@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HCI + visualization weekly digest: Dec 14–21, 2026</title>
+  <meta name="description" content="Weekly digest for Dec 14–21, 2026. AI-generated dashboards and conversational agents are shipping into production BI; research says evaluating the finished artifact is no longer enough.">
+  <link rel="canonical" href="https://ericalvarado.github.io/dataviz-ai-trends/digests/2026-12-21.html">
+  <meta name="theme-color" content="#070d18">
+  <meta name="color-scheme" content="dark">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Data Visualization Tech Trends 2026">
+  <meta property="og:title" content="HCI + visualization weekly digest: Dec 14–21, 2026">
+  <meta property="og:description" content="Weekly digest for Dec 14–21, 2026. AI-generated dashboards and conversational agents are shipping into production BI; research says evaluating the finished artifact is no longer enough.">
+  <meta property="og:url" content="https://ericalvarado.github.io/dataviz-ai-trends/digests/2026-12-21.html">
+  <meta property="og:image" content="https://ericalvarado.github.io/dataviz-ai-trends/images/dataviz-ai-trends-2026-race.png">
+  <meta property="og:image:secure_url" content="https://ericalvarado.github.io/dataviz-ai-trends/images/dataviz-ai-trends-2026-race.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="2160">
+  <meta property="og:image:height" content="5277">
+  <meta property="og:image:alt" content="Infographic, Data Visualization Tech Trends 2026: What AI Is Changing, with a horse-racing chart titled The Race for AI in BI.">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="HCI + visualization weekly digest: Dec 14–21, 2026">
+  <meta name="twitter:description" content="Weekly digest for Dec 14–21, 2026. AI-generated dashboards and conversational agents are shipping into production BI; research says evaluating the finished artifact is no longer enough.">
+  <meta name="twitter:image" content="https://ericalvarado.github.io/dataviz-ai-trends/images/dataviz-ai-trends-2026-race.png">
+  <meta name="twitter:image:alt" content="Infographic, Data Visualization Tech Trends 2026: What AI Is Changing, with a horse-racing chart titled The Race for AI in BI.">
+
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <p class="kicker">Weekly digest · Dec 21, 2026</p>
+      <nav class="actions" aria-label="Related">
+        <a href="../index.html">Trend report</a>
+        <a href="index.html">Weekly digests</a>
+      </nav>
+    </header>
+
+    <main>
+<article class="digest">
+<h1>HCI + visualization weekly digest: Dec 14–21, 2026</h1>
+<p>Published Monday, December 21, 2026 · Covering Dec 14–21, 2026 · Curated by LENS</p>
+<p class="headline"><strong>The week's biggest shift:</strong> AI-generated dashboards and conversational agents are shipping into production BI, while new HCI and visualization research argues that evaluating the finished artifact is no longer enough—you have to track who paid the cognitive cost of reasoning and govern the underlying data.</p>
+
+<h2>1. Research</h2>
+
+<h3>Who paid the cognitive cost? Evaluating reasoning in AI-mediated visual analytics</h3>
+<p><em>Source:</em> <a href="https://arxiv.org/abs/2612.27451">arXiv:2612.27451</a> (Aritra Dasgupta &amp; Naga Datha Saikiran Battula, Dec 16, 2026; to appear at BELIV 2026 / IEEE VIS).</p>
+<p><em>Summary (position/framework paper, not an empirical study):</em> Argues that visual analytics must recalibrate how it evaluates human-AI collaboration: a chart, caption, or interaction log can appear thoroughly reasoned even when the human only rubber-stamped a model's output. The authors frame analytical reasoning across encode-decode handoffs in four states—<em>transmitted</em> (human bore the cost), <em>offloaded</em> (model bore it openly), <em>misattributed</em> (model bore it, trace credits the human), and <em>evaporated</em> (no one bore it, yet the artifact carries it)—noting that three leave the same visible trace.</p>
+<p><strong>Why it matters (relevance to Eric's study):</strong> Directly relevant to comparing Tuftean charts, data storytelling, and data comics: evaluating only final-artifact coherence misses how much synthesis the reader actually performed versus what a guided narrative or AI layer offloaded for them.</p>
+
+<h3>Decision-makers do not interpret uncertainty maps uniformly</h3>
+<p><em>Source:</em> <a href="https://arxiv.org/abs/2612.23475">arXiv:2612.23475</a> (Petra Kuhnert, Sarah Hartman, Sevvandi Kandanaarachchi, Brodie Oldfield, Lane Harrison, &amp; Carolyn Huston, Dec 15, 2026).</p>
+<p><em>Summary (empirical study):</em> Examines how 39 expert decision-makers across diverse professional roles use conventional univariate vs. uncertainty-aware bivariate environmental maps (Great Barrier Reef sediment pollutants, built with the R package <code>Vizumap</code>). Just over half (54%) reported uncertainty information was useful for decision-making; qualitative analysis showed cognitive load, decision context, statistical familiarity, and map-pattern variability all shifted preferences.</p>
+<p><strong>Why it matters (relevance to Eric's study):</strong> Strong empirical evidence that visual encoding effectiveness depends on audience role and statistical fluency—reinforcing why Eric's Tuftean vs. storytelling vs. data comics study should examine reader background and cognitive load rather than expecting a single format to win universally.</p>
+
+<h3>"Subordinate AI" beats "proactive AI" in visual affinity diagramming</h3>
+<p><em>Source:</em> <a href="https://arxiv.org/abs/2612.31310">arXiv:2612.31310</a> (Max Henry, Hasibur Rahman, Smit Desai, Elena L. Glassman, &amp; Ian Arawjo, Dec 18, 2026; announced Dec 21, 2026).</p>
+<p><em>Summary (empirical study):</em> Introduces <em>Spot</em>, a visual workspace coupling document and affinity-diagram views for inductive qualitative coding. In a controlled mixed-methods study comparing "subordinate AI" (directing attention and double-checking analyst work) against proactive AI and non-AI ablations, subordinate AI was associated with a greater sense of ownership, control, understanding, and theme diversity than proactive AI, with reactions shaped by beliefs about the centrality of analytical labor.</p>
+<p><strong>Why it matters (relevance to Eric's study):</strong> Connects visual thinking (affinity diagramming) directly to human-AI agency, reinforcing that visual environments that scaffold human sensemaking outperform ones that short-circuit it.</p>
+
+<h3>Disposable AI interfaces still fail without persistent data management</h3>
+<p><em>Source:</em> <a href="https://arxiv.org/abs/2612.30762">arXiv:2612.30762</a> (Christina Faßbender &amp; Benjamin Greiner, submitted Nov 4, 2026; announced on arXiv Dec 21, 2026).</p>
+<p><em>Summary (position paper):</em> Argues that while LLM coding agents make graphical visualization apps increasingly generated and disposable, the bottleneck shifts rather than disappears—toward persistent data quality, semantics, provenance, governance, and reusable visualization building blocks.</p>
+<p><strong>Why it matters:</strong> Reframes the "AI kills dashboards" narrative as a shift from sustainable <em>applications</em> to sustainable <em>data and visualization infrastructure</em>.</p>
+
+<h2>2. AI in interfaces and analytics</h2>
+
+<h3>Databricks Genie One ships AI-generated dashboards on live data and MCP connectors</h3>
+<p><em>Source:</em> <a href="https://docs.databricks.com/aws/en/ai-bi/release-notes/2026">Databricks AI/BI and Genie One release notes 2026</a> (Databricks, Dec 18, 2026).</p>
+<p><em>Summary:</em> Genie One (Beta) can now build multi-page dashboards as artifacts with KPIs, charts, and filters backed by live local metric views evaluated with each viewer's access permissions. The same Dec 18 release brings the Genie Agents API to GA, adds Databricks-provided MCP connectors (including Tableau, Moody's, and FactSet) to Genie Agents, and shares MCP tool-approval preferences across Genie One and Genie Agents.</p>
+<p><strong>Why it matters:</strong> Moves conversational BI beyond single-chart Q&amp;A into governed, live-data dashboard generation and cross-platform MCP governance.</p>
+
+<h3>Tableau December 2026 release adds conversational conflict resolution and agent-built Data Apps</h3>
+<p><em>Source:</em> <a href="https://www.tableau.com/products/new-features">Tableau December 2026 Release</a> (Tableau / Salesforce, Dec 2026).</p>
+<p><em>Summary:</em> Tableau Knowledge: Conflict Resolution (GA in Cloud+ and Tableau+) lets teams ask Tableau Agent to locate and fix conflicting or duplicate calculations and business definitions across the knowledge graph. Tableau Data Apps enhancements (GA in Cloud and Server) let teams create analytical web apps using any AI agent, edit in Tableau Studio, and store context files like <code>design.md</code> inside <code>.twbx</code> packages, while Tableau Next adds Slack-delivered Sales Insights briefs and versioned Semantic Model Builder.</p>
+<p><strong>Why it matters:</strong> Mirrors Faßbender &amp; Greiner's thesis in production—shipping agent-built analytical apps forces BI vendors to invest in semantic-layer governance and conflict resolution.</p>
+
+<h2>3. Vendor horse race (short)</h2>
+
+<h3>Power BI December 2026 Feature Summary: Fabric IQ default, Copilot REST APIs, and R/Python visuals retiring May 2027</h3>
+<p><em>Source:</em> <a href="https://community.fabric.microsoft.com/blog/fbc_pbiupdatesblog/power-bi-december-2026-feature-summary/5452242">Power BI December 2026 Feature Summary</a> (Microsoft Fabric Community, Dec 15, 2026).</p>
+<p><em>Summary:</em> Report Consumption Copilot turns on Fabric IQ by default and keeps the Copilot pane open across return visits, while a new REST API lets teams programmatically govern Copilot and remote MCP access per semantic model. Crucially, Microsoft confirmed firm retirement dates: the iOS Q&amp;A virtual analyst retires <strong>January 22, 2027</strong> (other Q&amp;A retirements remain February 2027), and <strong>R and Python visuals (including R-powered custom visuals) retire in May 2027</strong> and will stop working in published Power BI service reports.</p>
+<p><strong>Why it matters:</strong> A major shift for analytics teaching and custom statistical charting in Power BI—teams and courses relying on embedded R or Python visuals have five months to migrate.</p>
+
+<h3>Snowflake Cortex Inference adds <code>deepseek-v4.1-flash-1214</code> in public preview</h3>
+<p><em>Source:</em> <a href="https://www.analyticsengineering.com/news/snowflake-deepseek-v4-1-flash-preview">Snowflake Cortex Inference adds deepseek-v4.1-flash-1214 in public preview</a> (Analytics Engineering News Desk, Dec 15, 2026).</p>
+<p><em>Summary:</em> Adds <code>deepseek-v4.1-flash-1214</code> to Cortex Inference in public preview for coding, parallel tool calling, and long-horizon agentic workflows alongside governed Snowflake data (without changing vector-search or semantic query features).</p>
+<p><strong>Why it matters:</strong> Keeps Snowflake's model lineup competitive for agentic analytics pipelines alongside Databricks and Microsoft Fabric.</p>
+
+<h2>4. Open-source libraries</h2>
+<p>Quiet week across major open-source visualization libraries: no new releases between Dec 14 and Dec 21, 2026 for D3, Vega, Vega-Lite, Observable Plot, Plotly, Apache ECharts, Apache Superset, Altair, or ggplot2.</p>
+
+<p class="watch"><strong>Worth watching:</strong> With Power BI retiring R and Python visuals in May 2027 while Databricks Genie One and Tableau Data Apps push agent-built web apps on governed semantic layers, watch whether custom statistical visualization moves out of BI-embedded scripts and into standalone, agent-assisted web/HTML artifacts—and how educators adapt BI curricula.</p>
+
+<h2>References</h2>
+<ol>
+<li>Dasgupta, A., &amp; Battula, N. D. S. (2026, December 16). <em>Who Paid for It? Evaluating Reasoning Cost in AI-Mediated Visual Analytics</em> (to appear at BELIV 2026, IEEE VIS). arXiv:2612.27451. <a href="https://arxiv.org/abs/2612.27451">https://arxiv.org/abs/2612.27451</a></li>
+<li>Kuhnert, P., Hartman, S., Kandanaarachchi, S., Oldfield, B., Harrison, L., &amp; Huston, C. (2026, December 15). <em>No Single Lens on Uncertainty: How Decision-Makers Vary in Their Use of Uncertainty in Environmental Maps</em>. arXiv:2612.23475. <a href="https://arxiv.org/abs/2612.23475">https://arxiv.org/abs/2612.23475</a></li>
+<li>Henry, M., Rahman, H., Desai, S., Glassman, E. L., &amp; Arawjo, I. (2026, December 18; announced December 21). <em>Spot: Coupled Document and Affinity Diagram Views for Inductive Qualitative Data Analysis, with or without AI</em>. arXiv:2612.31310. <a href="https://arxiv.org/abs/2612.31310">https://arxiv.org/abs/2612.31310</a></li>
+<li>Faßbender, C., &amp; Greiner, B. (2026, November 4; announced December 21). <em>Garbage In, Generated Insight Out? Why LLM-Based Visualization Needs Data Management</em>. arXiv:2612.30762. <a href="https://arxiv.org/abs/2612.30762">https://arxiv.org/abs/2612.30762</a></li>
+<li>Databricks. (2026, December 18). <em>AI/BI and Genie One release notes 2026</em>. <a href="https://docs.databricks.com/aws/en/ai-bi/release-notes/2026">https://docs.databricks.com/aws/en/ai-bi/release-notes/2026</a></li>
+<li>Tableau / Salesforce. (2026, December). <em>Tableau December 2026 Release (New Features)</em>. <a href="https://www.tableau.com/products/new-features">https://www.tableau.com/products/new-features</a></li>
+<li>Microsoft Fabric Community. (2026, December 15). <em>Power BI December 2026 Feature Summary</em>. <a href="https://community.fabric.microsoft.com/blog/fbc_pbiupdatesblog/power-bi-december-2026-feature-summary/5452242">https://community.fabric.microsoft.com/blog/fbc_pbiupdatesblog/power-bi-december-2026-feature-summary/5452242</a></li>
+<li>Analytics Engineering News Desk. (2026, December 15). <em>Snowflake Cortex Inference adds deepseek-v4.1-flash-1214 in public preview</em>. <a href="https://www.analyticsengineering.com/news/snowflake-deepseek-v4-1-flash-preview">https://www.analyticsengineering.com/news/snowflake-deepseek-v4-1-flash-preview</a></li>
+</ol>
+</article>
+    </main>
+
+    <footer>
+      <p>Data Visualization Tech Trends 2026. Sources for this week are in the references.</p>
+    </footer>
+  </div>
+</body>
+</html>
