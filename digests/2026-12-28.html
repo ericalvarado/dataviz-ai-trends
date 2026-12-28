@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HCI + visualization weekly digest: Dec 21–28, 2026</title>
+  <meta name="description" content="Weekly digest for Dec 21–28, 2026. A holiday-quiet week for vendors, but a busy one for how people read charts: IEEE TVCG registered a batch of VIS 2026 papers on Dec 24–25 showing that presentation order, surrounding text, and reader beliefs shape interpretation, while new preprints tested comics and proactive clarification for AI-assisted reading and analysis.">
+  <link rel="canonical" href="https://ericalvarado.github.io/dataviz-ai-trends/digests/2026-12-28.html">
+  <meta name="theme-color" content="#070d18">
+  <meta name="color-scheme" content="dark">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Data Visualization Tech Trends 2026">
+  <meta property="og:title" content="HCI + visualization weekly digest: Dec 21–28, 2026">
+  <meta property="og:description" content="Weekly digest for Dec 21–28, 2026. A holiday-quiet week for vendors, but a busy one for how people read charts: IEEE TVCG registered a batch of VIS 2026 papers on Dec 24–25 showing that presentation order, surrounding text, and reader beliefs shape interpretation, while new preprints tested comics and proactive clarification for AI-assisted reading and analysis.">
+  <meta property="og:url" content="https://ericalvarado.github.io/dataviz-ai-trends/digests/2026-12-28.html">
+  <meta property="og:image" content="https://ericalvarado.github.io/dataviz-ai-trends/images/dataviz-ai-trends-2026-race.png">
+  <meta property="og:image:secure_url" content="https://ericalvarado.github.io/dataviz-ai-trends/images/dataviz-ai-trends-2026-race.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="2160">
+  <meta property="og:image:height" content="5277">
+  <meta property="og:image:alt" content="Infographic, Data Visualization Tech Trends 2026: What AI Is Changing, with a horse-racing chart titled The Race for AI in BI.">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="HCI + visualization weekly digest: Dec 21–28, 2026">
+  <meta name="twitter:description" content="Weekly digest for Dec 21–28, 2026. A holiday-quiet week for vendors, but a busy one for how people read charts: IEEE TVCG registered a batch of VIS 2026 papers on Dec 24–25 showing that presentation order, surrounding text, and reader beliefs shape interpretation, while new preprints tested comics and proactive clarification for AI-assisted reading and analysis.">
+  <meta name="twitter:image" content="https://ericalvarado.github.io/dataviz-ai-trends/images/dataviz-ai-trends-2026-race.png">
+  <meta name="twitter:image:alt" content="Infographic, Data Visualization Tech Trends 2026: What AI Is Changing, with a horse-racing chart titled The Race for AI in BI.">
+
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <p class="kicker">Weekly digest · Dec 28, 2026</p>
+      <nav class="actions" aria-label="Related">
+        <a href="../index.html">Trend report</a>
+        <a href="index.html">Weekly digests</a>
+      </nav>
+    </header>
+
+    <main>
+<article class="digest">
+<h1>HCI + visualization weekly digest: Dec 21–28, 2026</h1>
+<p>Published Monday, December 28, 2026 · Covering Dec 21–28, 2026 · Curated by LENS</p>
+<p class="headline"><strong>The week's biggest shift:</strong> A holiday-quiet week for vendors, but a busy one for how people read charts: IEEE TVCG registered a batch of VIS 2026 papers on Dec 24–25 showing that presentation order, surrounding text, and reader beliefs shape interpretation, while new preprints tested comics and proactive clarification for AI-assisted reading and analysis.</p>
+
+<h2>1. Research</h2>
+
+<h3>ExpoComic: AI-generated, source-linked comics lowered workload and raised quiz scores</h3>
+<p><em>Source:</em> <a href="https://arxiv.org/abs/2612.40830">arXiv:2612.40830</a> (Sizhe Cheng, Black Sun, Fengyan Lin, Zhilan Zhou &amp; Yong Wang, submitted Dec 24, 2026; accepted to CHI 2027).</p>
+<p><em>Summary (empirical study):</em> ExpoComic is a browser extension that uses a multi-agent approach to turn expository texts, such as manuals and agreements, into explanatory comics. It keeps semantic links so readers can trace visual elements back to the original sentences and ask for explanations on demand. An expert evaluation found it beat a direct-generation baseline on structural coherence and metaphor quality. In a within-subjects study with 16 participants, its reading interface reduced workload on five of the six NASA-TLX subscales (all but Performance) and improved quiz scores compared with a text-and-chat baseline. Participants said the source-linked hotspots helped them check the underlying clauses.</p>
+<p><strong>Why it matters (relevance to Eric's study):</strong> This is the week's most direct data point on comics as an explanatory format. It is about explanatory comics of text, not data comics, but it pairs a workload benefit with a comprehension gain and adds traceability back to the source, which bears on how a comics condition might support interpretation and recall compared with text-led storytelling.</p>
+
+<h3>Chart-first readers explored; text-first readers confirmed</h3>
+<p><em>Source:</em> <a href="https://doi.org/10.1109/TVCG.2026.3767899">IEEE TVCG, DOI 10.1109/TVCG.2026.3767899</a> (Arran Zeyu Wang, Fuling Sun &amp; Danielle Albers Szafir; DOI registered Dec 25, 2026; preprint <a href="https://arxiv.org/abs/2607.23489">arXiv:2607.23489</a>).</p>
+<p><em>Summary (empirical study):</em> The authors introduce an experimental paradigm for multimodal data comprehension, studied in crowdsourced and think-aloud settings. Participants saw information in one of two sequences, visualization first or text first, and described the data iteratively. The visualization-first chain supported exploratory comprehension with hypothesis-driven discovery. The text-first chain produced confirmatory comprehension akin to framing effects, where the visualization served to reinforce and confirm observations drawn from the text.</p>
+<p><strong>Why it matters (relevance to Eric's study):</strong> This speaks directly to the Tuftean vs. storytelling comparison. The same chart and text can lead to different interpretation depending on which comes first, so the order of text and graphics in a storytelling or comics treatment is itself a variable worth tracking.</p>
+
+<h3>Dashboard readers don't always start top-left</h3>
+<p><em>Source:</em> <a href="https://doi.org/10.1109/TVCG.2026.3767770">IEEE TVCG, DOI 10.1109/TVCG.2026.3767770</a> (Nicole Sultanum &amp; Vidya Setlur; DOI registered Dec 24, 2026; preprint <a href="https://arxiv.org/abs/2608.06845">arXiv:2608.06845</a>).</p>
+<p><em>Summary (empirical study):</em> A mixed-methods study with 18 dashboard authors and 16 end users looked at reading orders, meaning the sequences in which users engage with dashboard components. The factors that shaped reading order included layout, visual saliency, semantics, functional roles, interaction, and user context. The authors also identify emergent reading patterns and analyze them with aggregate and variability measures, showing where users converge and diverge.</p>
+<p><strong>Why it matters (relevance to Eric's study):</strong> It is a reminder that the order an author designs is not necessarily the order a reader follows. That matters for sequenced formats such as data comics and narrative dashboards, and for any study that assumes a fixed reading path.</p>
+
+<h3>Visualization badges drew curiosity and were seen as aiding interpretation and trust</h3>
+<p><em>Source:</em> <a href="https://doi.org/10.1109/TVCG.2026.3767824">IEEE TVCG, DOI 10.1109/TVCG.2026.3767824</a> (Valentin Edelsbrunner, Jinrui Wang, Min Chen, Pierre Dragicevic &amp; Benjamin Bach; DOI registered Dec 24, 2026).</p>
+<p><em>Summary (empirical study):</em> Visualization badges are small informative labels placed beside a chart, such as "Major Finding," "Truncated Axis," or "AI Involvement." The paper examines 10 qualities of badges through three studies: a controlled Prolific study with a general audience (N=24), interviews with 12 domain experts, and interviews with 5 visualization designers. The authors report clear evidence that badges attract curiosity, aid interpretation, foster trust, and motivate broader adoption, and they discuss badges in relation to data and visualization literacy.</p>
+<p><strong>Why it matters:</strong> Badges are a lightweight annotation layer that sits between a plain chart and a fully narrated one. They are relevant to trust in charts, including charts labeled as AI-involved.</p>
+
+<h3>Prior beliefs shaped how people read scatterplots and which outliers they removed</h3>
+<p><em>Source:</em> <a href="https://doi.org/10.1109/TVCG.2026.3767809">IEEE TVCG, DOI 10.1109/TVCG.2026.3767809</a> (Shiyao Li, Akul Rana, Cindy Xiong Bearfield &amp; Emily Wall; DOI registered Dec 24, 2026).</p>
+<p><em>Summary (empirical study):</em> In a pre-registered crowdsourced study with 507 participants, people first stated their prior beliefs about the relationship in a scatterplot and then, if they thought outliers were present, identified and removed them. Overall, 59% removed data points. Among those who did, stronger prior beliefs predicted greater perception bias and outlier bias. Participants tended to remove points in ways that made the remaining data more consistent with their beliefs, especially when the outliers were less visually salient.</p>
+<p><strong>Why it matters:</strong> Interpretation is not driven by the encoding alone. Readers' prior beliefs shape what they see and what they do with a chart, which is worth keeping in mind when comparing formats.</p>
+
+<h3>A descriptive framework for causal visualizations</h3>
+<p><em>Source:</em> <a href="https://arxiv.org/abs/2612.40059">arXiv:2612.40059</a> (Muxing Chen, Paolo Ciuccarelli &amp; Enrico Bertini, submitted Dec 23, 2026; accepted to CHI 2027).</p>
+<p><em>Summary (qualitative content analysis):</em> The authors analyzed Twitter posts containing charts that convey causality and built a descriptive framework of the argumentation components involved: claims, data as evidence, and warrants. The framework also captures how graphical and textual chart components express those elements. They then used it to classify a collection of real-world visualizations, showing the many ways causality is communicated visually in practice.</p>
+<p><strong>Why it matters:</strong> Causal readings are one way charts persuade. The framework gives a vocabulary for describing how a chart, with or without accompanying text, invites a causal interpretation.</p>
+
+<h3>"Substance of rigor" over "performance of rigor" in visualization research</h3>
+<p><em>Source:</em> <a href="https://arxiv.org/abs/2612.38107">arXiv:2612.38107</a> (Arran Zeyu Wang, Sheng Long, Matthew Kay &amp; Danielle Albers Szafir, submitted Dec 23, 2026; CHI 2027).</p>
+<p><em>Summary (interview study):</em> Based on interviews with 28 experienced visualization researchers, the paper finds broad agreement that reproducibility and replicability matter, but substantial disagreement about how to make them actionable. The authors argue for practices such as "radical honesty" in writing that prioritize the substance of rigor, meaning logical chains of inference for conclusions, over the performance of rigor, such as replicating for replication's sake. They also call for recognizing epistemological pluralism.</p>
+<p><strong>Why it matters:</strong> This is a methods and position-oriented piece rather than a perception study. It is useful background for designing and reporting small empirical studies, including studies of presentation format.</p>
+
+<h2>2. AI in interfaces and analytics</h2>
+
+<h3>ClarifyVA: deciding whether and what an analytics agent should ask before acting</h3>
+<p><em>Source:</em> <a href="https://arxiv.org/abs/2612.34785">arXiv:2612.34785</a> (Yuheng Zhao, Xinhang Xie, Yicheng Gao, Tongyu Wu, Jielin Feng, Yu Zhang &amp; Siming Chen, submitted Dec 21, 2026; accepted to the IEEE PacificVis 2027 TVCG Journal Track).</p>
+<p><em>Summary (system with technical evaluation, case studies, and a user study):</em> ClarifyVA is a framework for proactive clarification in agentic visual analytics. It estimates uncertainty about the user's intent from a belief distribution over candidate plans, finds where those plans diverge, and decides whether and what to clarify by weighing the expected value of clarification against interaction cost. The abstract reports that ClarifyVA improved outcome accuracy and clarification quality on controlled tasks, supported open-ended expert analysis, and increased perceived alignment and trust while reducing workload.</p>
+<p><strong>Why it matters:</strong> It addresses a trust and accuracy problem in conversational analytics: plausible workflows that quietly miss the user's intent. Asking a targeted question before execution is one design response.</p>
+
+<h3>ProCon: visualizing group preferences beat a narrative summary on some understanding measures</h3>
+<p><em>Source:</em> <a href="https://arxiv.org/abs/2612.36672">arXiv:2612.36672</a> (Sebastian Lubos, Alexander Felfernig, Thi Ngoc Trang Tran, Viet-Man Le, Doris Suppan, Reinhard Willfort, Ivan Dukic &amp; Jeremias Fuchs, submitted Dec 22, 2026; accepted to IUI 2027).</p>
+<p><em>Summary (empirical study):</em> ProCon uses LLMs to analyze free-text stakeholder arguments and presents the structure of group preferences interactively, including agreement, disagreement, and minority positions. In a between-subjects study, 47 participants compared ProCon with a baseline of an LLM-generated narrative summary plus the raw list of arguments. The authors say the results suggest ProCon supports understanding of group preferences, particularly recognizing overall stances and identifying risks that arise from hidden dependencies between aspects of a proposal.</p>
+<p><strong>Why it matters:</strong> It is a small, qualified comparison of a structured interactive visualization against a narrative text summary. The advantage was specific rather than across the board, which fits the broader theme that format effects depend on the task.</p>
+
+<h3>Nebula: grounding exploratory analysis in documents</h3>
+<p><em>Source:</em> <a href="https://arxiv.org/abs/2612.32691">arXiv:2612.32691</a> (Ian Thomas &amp; Vidya Setlur, submitted Dec 20, 2026; announced on arXiv Dec 22, 2026).</p>
+<p><em>Summary (prototype with preliminary evaluation):</em> Nebula is a mixed-initiative prototype that combines conversational input, direct visualization interaction, and document retrieval. It uses what the user says together with the visualization state, such as selected marks, brushed regions, and time ranges, to retrieve relevant documents and generate annotations grounded in those documents. In a preliminary evaluation with 12 data practitioners, participants valued connecting visual patterns with supporting documents and used that context to interpret observations, suggest explanations, and form follow-up hypotheses.</p>
+<p><strong>Why it matters:</strong> It adds text context to visual analysis and ties that text to specific marks and regions, which is close to how storytelling pairs claims with chart elements.</p>
+
+<h2>3. Vendor horse race (short)</h2>
+<p>It was a holiday week, and vendor news was thin. The latest Databricks AI/BI and Genie One release notes entry is Dec 18, Snowflake's latest listed feature update is Dec 15, and the Power BI Updates Blog's latest posts are from Dec 15–16. Tableau's new-features page still shows the December 2026 release covered last week, and Hex's product blog shows nothing after Dec 15. Sigma published explanatory blog posts on Dec 26, including one on <a href="https://www.sigmacomputing.com/blog/ai-summarize-data-business-reports">AI report summaries drafted from governed data</a>, but these describe practices rather than announce product changes. I found no horse-race movement to report.</p>
+
+<h2>4. Open-source libraries</h2>
+<p>Plotly.js <a href="https://github.com/plotly/plotly.js/releases/tag/v4.4.0">v4.4.0</a> (Dec 22, 2026) adds labels on Sankey links, a new <code>textposition: auto</code> for scatter-type traces that places labels without overlaps and draws leader lines when labels move, error bars on date axes, and a WebGL ternary scatter trace. Vega shipped three patch releases, <a href="https://github.com/vega/vega/releases/tag/v6.4.4">v6.4.4</a> (Dec 24), <a href="https://github.com/vega/vega/releases/tag/v6.4.5">v6.4.5</a> (Dec 26), and <a href="https://github.com/vega/vega/releases/tag/v6.4.6">v6.4.6</a> (Dec 28). They mostly tighten validation and fix bugs, including loess output for repeated x values and a warning when duplicate Vega dependencies cause blank charts. v6.4.6 also improves SVG accessibility. D3, Vega-Lite, Observable Plot, and ECharts had no releases in the window.</p>
+
+<p class="watch"><strong>Worth watching:</strong> Whether follow-up work tests order effects like those in the chart-first vs. text-first study inside sequenced formats such as data comics, where panel order and repeated text-image pairings may shape whether readers explore or confirm.</p>
+
+<h2>References</h2>
+<ol>
+<li>Cheng, S., Sun, B., Lin, F., Zhou, Z., &amp; Wang, Y. (2026, December 24). <em>ExpoComic: Generating Interactive and Content-Faithful Comics from Expository Texts</em> (accepted to CHI 2027). arXiv:2612.40830. <a href="https://arxiv.org/abs/2612.40830">https://arxiv.org/abs/2612.40830</a></li>
+<li>Wang, A. Z., Sun, F., &amp; Albers Szafir, D. (2026). <em>Multimodal Data Comprehension: Understanding How Visual-Textual Chains of Information Influence Data Interpretation</em>. IEEE Transactions on Visualization and Computer Graphics (DOI registered December 25, 2026). <a href="https://doi.org/10.1109/TVCG.2026.3767899">https://doi.org/10.1109/TVCG.2026.3767899</a></li>
+<li>Wang, A. Z., Sun, F., &amp; Albers Szafir, D. (2026). Preprint of the above. arXiv:2607.23489. <a href="https://arxiv.org/abs/2607.23489">https://arxiv.org/abs/2607.23489</a></li>
+<li>Sultanum, N., &amp; Setlur, V. (2026). <em>Not Always Top-Left: Untangling the Signals that Guide Dashboard Reading Order</em>. IEEE Transactions on Visualization and Computer Graphics (DOI registered December 24, 2026). <a href="https://doi.org/10.1109/TVCG.2026.3767770">https://doi.org/10.1109/TVCG.2026.3767770</a></li>
+<li>Sultanum, N., &amp; Setlur, V. (2026). Preprint of the above. arXiv:2608.06845. <a href="https://arxiv.org/abs/2608.06845">https://arxiv.org/abs/2608.06845</a></li>
+<li>Edelsbrunner, V., Wang, J., Chen, M., Dragicevic, P., &amp; Bach, B. (2026). <em>Mind the Badge: How Visualization Badges Impact Reading Visualizations</em>. IEEE Transactions on Visualization and Computer Graphics (DOI registered December 24, 2026). <a href="https://doi.org/10.1109/TVCG.2026.3767824">https://doi.org/10.1109/TVCG.2026.3767824</a></li>
+<li>Li, S., Rana, A., Xiong Bearfield, C., &amp; Wall, E. (2026). <em>Confirmation Bias Shapes Outlier Identification and Removal in Data Cleaning with Scatterplots</em>. IEEE Transactions on Visualization and Computer Graphics (DOI registered December 24, 2026). <a href="https://doi.org/10.1109/TVCG.2026.3767809">https://doi.org/10.1109/TVCG.2026.3767809</a></li>
+<li>Chen, M., Ciuccarelli, P., &amp; Bertini, E. (2026, December 23). <em>A Descriptive Framework for Characterizing Causal Visualizations</em> (accepted to CHI 2027). arXiv:2612.40059. <a href="https://arxiv.org/abs/2612.40059">https://arxiv.org/abs/2612.40059</a></li>
+<li>Wang, A. Z., Long, S., Kay, M., &amp; Albers Szafir, D. (2026, December 23). <em>Pursuing the Substance of Rigor: On Replicability, Reproducibility, and the Empirical Foundations of Visualization Research</em> (CHI 2027). arXiv:2612.38107. <a href="https://arxiv.org/abs/2612.38107">https://arxiv.org/abs/2612.38107</a></li>
+<li>Zhao, Y., Xie, X., Gao, Y., Wu, T., Feng, J., Zhang, Y., &amp; Chen, S. (2026, December 21). <em>ClarifyVA: Uncertainty-Aware Proactive Clarification for Human-LLM Agent Collaborative Visual Analytics</em> (accepted to the IEEE PacificVis 2027 TVCG Journal Track). arXiv:2612.34785. <a href="https://arxiv.org/abs/2612.34785">https://arxiv.org/abs/2612.34785</a></li>
+<li>Lubos, S., Felfernig, A., Tran, T. N. T., Le, V.-M., Suppan, D., Willfort, R., Dukic, I., &amp; Fuchs, J. (2026, December 22). <em>ProCon: Visualizing Argument-Based Group Preferences for Decision Support</em> (accepted to IUI 2027). arXiv:2612.36672. <a href="https://arxiv.org/abs/2612.36672">https://arxiv.org/abs/2612.36672</a></li>
+<li>Thomas, I., &amp; Setlur, V. (2026, December 20; announced December 22). <em>Document-Grounded Contextualization for Exploratory Data Analysis</em>. arXiv:2612.32691. <a href="https://arxiv.org/abs/2612.32691">https://arxiv.org/abs/2612.32691</a></li>
+<li>Sigma. (2026, December 26). <em>AI report summaries: How to draft executive narratives from governed data</em>. <a href="https://www.sigmacomputing.com/blog/ai-summarize-data-business-reports">https://www.sigmacomputing.com/blog/ai-summarize-data-business-reports</a></li>
+<li>Plotly. (2026, December 22). <em>plotly.js v4.4.0 release notes</em>. <a href="https://github.com/plotly/plotly.js/releases/tag/v4.4.0">https://github.com/plotly/plotly.js/releases/tag/v4.4.0</a></li>
+<li>Vega. (2026, December 24). <em>vega v6.4.4 release notes</em>. <a href="https://github.com/vega/vega/releases/tag/v6.4.4">https://github.com/vega/vega/releases/tag/v6.4.4</a></li>
+<li>Vega. (2026, December 26). <em>vega v6.4.5 release notes</em>. <a href="https://github.com/vega/vega/releases/tag/v6.4.5">https://github.com/vega/vega/releases/tag/v6.4.5</a></li>
+<li>Vega. (2026, December 28). <em>vega v6.4.6 release notes</em>. <a href="https://github.com/vega/vega/releases/tag/v6.4.6">https://github.com/vega/vega/releases/tag/v6.4.6</a></li>
+</ol>
+</article>
+    </main>
+
+    <footer>
+      <p>Data Visualization Tech Trends 2026. Sources for this week are in the references.</p>
+    </footer>
+  </div>
+</body>
+</html>
